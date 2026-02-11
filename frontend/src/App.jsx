@@ -22,6 +22,11 @@ import Payroll from "./pages/Payroll";
 import RunPayroll from "./pages/RunPayroll";
 import TaxSlab from "./pages/TaxSlab";
 import StatutoryConfig from "./pages/StatutoryConfig";
+import TaxSlabForm from "./pages/TaxSlabForm";
+import TaxDeclarationForm from "./pages/TaxDeclarationForm";
+import TaxDeclarationList from "./pages/TaxDeclarationList";
+import MyTaxDetails from "./pages/MyTaxDetails";
+import TaxProjection from "./pages/TaxProjection";
 
 // ========== MODULE 3 ==========
 import PayrollProfileForm from "./pages/PayrollProfileForm";
@@ -74,6 +79,11 @@ function App() {
             {/* ===== MODULE 2 ===== */}
             <Route path="/run-payroll" element={<RunPayroll />} />
             <Route path="/tax-slab" element={<TaxSlab />} />
+            <Route path="/tax/slabs" element={<TaxSlabForm />} />
+            <Route path="/tax/declarations/new" element={<TaxDeclarationForm />} />
+            <Route path="/tax/declarations" element={<TaxDeclarationList />} />
+            <Route path="/tax/my-details" element={<MyTaxDetails />} />
+            <Route path="/tax/projection" element={<TaxProjection />} />
             <Route path="/statutory" element={<StatutoryConfig />} />
 
             {/* ===== MODULE 3 ===== */}

@@ -3,6 +3,7 @@ require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 const connectDB = require("./config/db");
 
 // 🔹 Route imports
@@ -16,6 +17,8 @@ const inviteRoutes = require("./routes/inviteRoutes");
 const statutoryRoutes = require("./routes/statutoryRoutes");
 const salaryTemplateRoutes = require("./routes/salaryTemplateRoutes");
 const payrollRoutes = require("./routes/payrollRoutes");
+const payslipRoutes = require("./routes/payslipRoutes");
+const taxRoutes = require("./routes/taxRoutes");
 
 // 🔴 Validate required environment variables
 if (!process.env.MONGO_URI) {
@@ -40,6 +43,8 @@ app.use(cors({
   credentials: true               // 👈 REQUIRED
 }));
 app.use(express.json());
+app.use("/public", express.static(path.join(__dirname, "public")));
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // 🔹 Routes (Modules 1–4)
 app.use("/api/auth", authRoutes);
@@ -50,6 +55,8 @@ app.use("/api/payroll-profile", payrollProfileRoutes);
 app.use("/api/salary-template", salaryTemplateRoutes);
 app.use("/api/employees", employeeRoutes);
 app.use("/api/payroll", payrollRoutes);
+app.use("/api/payslips", payslipRoutes);
+app.use("/api/tax", taxRoutes);
 
 // ✅ MODULE 5: Attendance & Leave
 app.use("/api/attendance", attendanceRoutes);

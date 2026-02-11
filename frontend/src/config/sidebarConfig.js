@@ -5,6 +5,9 @@ export const sidebarItems = {
     { path: "/add-employee", label: "Add Employee", icon: "MdPersonAdd" },
     { path: "/payroll-profiles", label: "Payroll Profiles", icon: "MdListAlt" }, // <-- Module-3
     { path: "/tax-slab", label: "Tax Slab", icon: "MdPayments" },
+    { path: "/tax/slabs", label: "Tax Slab Form", icon: "MdReceiptLong" },
+    { path: "/tax/declarations/new", label: "Tax Declaration Form", icon: "MdDescription" },
+    { path: "/tax/declarations", label: "Tax Declaration List", icon: "MdListAlt" },
     { path: "/statutory", label: "Statutory Config", icon: "MdGavel" },
     { path: "/salary-template", label: "Salary Templates", icon: "MdCalculate" },
     {
@@ -36,6 +39,8 @@ export const sidebarItems = {
   ],
   EMPLOYEE: [
     { path: "/dashboard", label: "Dashboard", icon: "MdDashboard" },
-    { path: "/payroll-history", label: "Payroll History", icon: "MdHistory" }
+    { path: "/payroll-history", label: "Payroll History", icon: "MdHistory" },
+    { path: "/tax/my-details", label: "My Tax Details", icon: "MdReceiptLong" },
+    { path: "/tax/projection", label: "Tax Projection", icon: "MdCalculate" }
   ]
 };

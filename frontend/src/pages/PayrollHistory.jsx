@@ -7,6 +7,7 @@ export default function PayrollHistory() {
     const [payrolls, setPayrolls] = useState([]);
     const [loading, setLoading] = useState(true);
     const [role, setRole] = useState("");
+    const [payslipLoadingId, setPayslipLoadingId] = useState("");
 
     useEffect(() => {
         const token = localStorage.getItem("token");
@@ -67,6 +68,45 @@ export default function PayrollHistory() {
         }
     };
 
+    /* ================================
+       GENERATE / DOWNLOAD PAYSLIP
+    ================================ */
+    const handlePayslipDownload = async (payrollId) => {
+        try {
+            setPayslipLoadingId(payrollId);
+
+            const res = await api.post("/api/payslips/generate", { payrollId });
+            const url = res?.data?.pdfUrl;
+
+            if (!url) {
+                toast.error("Payslip generated, but URL missing");
+                return;
+            }
+
+            window.open(url, "_blank", "noopener,noreferrer");
+            toast.success("Payslip ready");
+        } catch (err) {
+            // 409 means payslip already exists. Reuse and open existing URL.
+            if (err.response?.status === 409) {
+                const existingUrl = err.response?.data?.payslip?.pdfUrl;
+                if (existingUrl) {
+                    const base = (api.defaults.baseURL || "").replace(/\/$/, "");
+                    const absoluteUrl = existingUrl.startsWith("http")
+                        ? existingUrl
+                        : `${base}${existingUrl.startsWith("/") ? existingUrl : `/${existingUrl}`}`;
+
+                    window.open(absoluteUrl, "_blank", "noopener,noreferrer");
+                    toast.success("Opened existing payslip");
+                    return;
+                }
+            }
+
+            toast.error(err.response?.data?.message || "Failed to open payslip");
+        } finally {
+            setPayslipLoadingId("");
+        }
+    };
+
     if (loading) {
         return <p className="p-6">Loading payroll history...</p>;
     }
@@ -91,9 +131,7 @@ export default function PayrollHistory() {
                                     <th className="border p-2">Gross Salary</th>
                                     <th className="border p-2">Net Salary</th>
                                     <th className="border p-2">Status</th>
-                                    {role === "SUPER_ADMIN" && (
-                                        <th className="border p-2">Action</th>
-                                    )}
+                                    <th className="border p-2">Action</th>
                                 </tr>
                             </thead>
 
@@ -129,9 +167,9 @@ export default function PayrollHistory() {
                                             )}
                                         </td>
 
-                                        {role === "SUPER_ADMIN" && (
-                                            <td className="border p-2">
-                                                {p.status !== "APPROVED" && (
+                                        <td className="border p-2">
+                                            <div className="flex flex-wrap gap-2">
+                                                {role === "SUPER_ADMIN" && p.status !== "APPROVED" && (
                                                     <button
                                                         onClick={() => approvePayroll(p._id)}
                                                         className="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700"
@@ -139,8 +177,18 @@ export default function PayrollHistory() {
                                                         Approve
                                                     </button>
                                                 )}
-                                            </td>
-                                        )}
+
+                                                {p.status === "APPROVED" && (
+                                                    <button
+                                                        onClick={() => handlePayslipDownload(p._id)}
+                                                        disabled={payslipLoadingId === p._id}
+                                                        className="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 disabled:opacity-60"
+                                                    >
+                                                        {payslipLoadingId === p._id ? "Preparing..." : "Download Payslip"}
+                                                    </button>
+                                                )}
+                                            </div>
+                                        </td>
                                     </tr>
                                 ))}
                             </tbody>
